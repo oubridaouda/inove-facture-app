@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture Proforma N°0010/2026/ITS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            padding: 0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto;
+            padding: 15mm 20mm;
+            position: relative;
+        }
+
+        /* En-tête */
+        .header {
+            display: flex;
+            align-items: center;
+            border: 2px solid #000;
+            border-left: 8px solid #FFD700;
+            padding: 15px 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: #000;
+        }
+
+        /* Logo */
+        .logo {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4CAF50;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Informations entreprise */
+        .company-info {
+            flex: 1;
+            text-align: center;
+        }
+
+        .company-name {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-family: Arial, sans-serif;
+        }
+
+        .company-name .black {
+            color: #000;
+        }
+
+        .company-name .green {
+            color: #4CAF50;
+        }
+
+        .contact-line {
+            font-size: 14px;
+            margin: 3px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .contact-line a {
+            color: #0066CC;
+            text-decoration: underline;
+        }
+
+        /* Date et lieu */
+        .date-location {
+            text-align: right;
+            font-style: italic;
+            font-size: 15px;
+            margin: 30px 0 20px 0;
+            font-weight: normal;
+        }
+
+        /* Titre du document */
+        .document-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 25px 0;
+            letter-spacing: 1px;
+        }
+
+        /* Sections */
+        .section {
+            margin: 18px 0;
+            font-size: 15px;
+        }
+
+        .section strong {
+            font-weight: bold;
+        }
+
+        .client-info {
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* Tableau */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 15px;
+        }
+
+        table th {
+            background: #F5F5F5;
+            border: 2px solid #000;
+            padding: 10px 8px;
+            text-align: center;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        table td {
+            border: 2px solid #000;
+            padding: 10px 8px;
+            vertical-align: middle;
+        }
+
+        table td.center {
+            text-align: center;
+        }
+
+        table td.right {
+            text-align: right;
+        }
+
+        .total-row {
+            background: #F9F9F9;
+        }
+
+        .total-row td {
+            font-weight: bold;
+        }
+
+        /* Montant en lettres */
+        .amount-words {
+            margin: 25px 0;
+            font-weight: bold;
+            line-height: 1.5;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        /* Signature */
+        .signature {
+            margin-top: 100px;
+            text-align: right;
+            font-size: 15px;
+        }
+
+        .signature-title {
+            margin-bottom: 100px;
+            font-weight: normal;
+        }
+
+        .signature-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Footer avec barre verte */
+        .footer {
+            position: absolute;
+            bottom: 15mm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer-line {
+            height: 5px;
+            background: linear-gradient(to right, #4CAF50 0%, #4CAF50 45%, #000 45%, #000 55%, #4CAF50 55%, #4CAF50 100%);
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .page {
+                width: 100%;
+                margin: 0;
+                padding: 10mm 15mm;
+            }
+
+            .footer {
+                position: fixed;
+                bottom: 10mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- En-tête -->
+        <div class="header">
+            <div class="logo">
+                <img height="100" src="C:\Users\oubri-daouda\OneDrive\Bureau\ITS\Logo\logo-font.png" alt="Logo">
+
+            </div>
+
+            <div class="company-info">
+                <div class="company-name">
+                    <span class="black">Inove </span><span class="green">Tech Service</span>
+                </div>
+                <p class="contact-line">
+                    <em>E-Mail:</em> <a href="mailto:oubridaouda@gmail.com">oubridaouda@gmail.com</a> / <em>Contact:</em> 77-54-95-28 / 62-77-38-63
+                </p>
+            </div>
+        </div>
+
+        <!-- Date et lieu -->
+        <p class="date-location">
+            <b>OUAGADOUGOU LE 23/01/2025</b>
+        </p>
+
+        <!-- Titre du document -->
+        <h1 class="document-title">
+            FACTURE PROFORMA N°0010/2026/ITS
+        </h1>
+
+        <!-- Objet -->
+        <div class="section">
+            <p><strong>Objet : Acquisitions d'ordinateurs.</strong></p>
+        </div>
+
+        <!-- Client -->
+        <div class="client-info">
+            <p><strong>Doit : SERACOM SOUM</strong></p>
+        </div>
+
+        <!-- Tableau des produits -->
+        <table>
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Désignation</th>
+                    <th>Quantité</th>
+                    <th>Prix<br>Unitaire</th>
+                    <th style="width: 20%;">Prix Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center"><strong>01</strong></td>
+                    <td>
+                        HP ProBook 440 G4<br>
+                        (512Go/16Go)
+                    </td>
+                    <td class="center">1</td>
+                    <td class="right">1 230 000</td>
+                    <td class="right">1 230 000</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="4" style="text-align: right;"><strong>TOTAL</strong></td>
+                    <td class="right"><strong>1 230 000 Fcfa</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- Montant en lettres -->
+        <p class="amount-words">
+            Arrêté la présente facture proforma à la somme de : <strong>deux cent trente mille (230 000) F CFA.</strong>
+        </p>
+
+        <!-- Signature -->
+        <div class="signature">
+            <p class="signature-title">Le responsable de développement</p>
+            <p class="signature-name">OUBRI DAOUDA</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-line"></div>
+            <p class="footer-text">N°RCCM: BF-DJB-01-2023-A10-00004&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IFU: 00196154G</p>
+        </div>
+    </div>
+</body>
+</html>
